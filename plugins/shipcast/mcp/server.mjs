@@ -9,7 +9,7 @@ import { pathToFileURL } from "node:url";
 
 export const DEFAULT_BASE_URL = "https://api.shipcast.dev";
 const SERVER_NAME = "Shipcast MCP";
-const SERVER_VERSION = "0.1.1";
+const SERVER_VERSION = "0.2.0";
 const AUTH_SKEW_MS = 5 * 60 * 1000;
 const AUTH_TIMEOUT_MS = 5 * 60 * 1000;
 const JsonRpcError = {
@@ -1436,6 +1436,79 @@ export const tools = [
     },
   },
   {
+    name: "shipcast_list_video_subjects",
+    title: "List Video Subjects",
+    description:
+      "List published releases a film can be made about. Those a viewer can see something in come first (worth, 0 to 100); below 50 makes a poor film.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        product_id: {
+          type: "string",
+          description: "Optional Shipcast product id to filter by.",
+        },
+      },
+    },
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
+  {
+    name: "shipcast_generate_video",
+    title: "Generate Video",
+    description:
+      "Start a 15 to 30 second film with music: about one release (publication_id) or a launch film about a whole product (product_id). Uses one of the user's videos of the month, so agree on the subject first. Returns at once; the film takes 15 to 40 minutes, so check it later with shipcast_get_videos. Nothing is posted to X.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        publication_id: {
+          type: "string",
+          description:
+            "Release to make a feature film about, from shipcast_list_video_subjects. Give this or product_id, not both.",
+        },
+        product_id: {
+          type: "string",
+          description: "Product to make a launch film about.",
+        },
+        wishes: {
+          type: "string",
+          description: "Optional: what to stress, brand colours, style.",
+          maxLength: 500,
+        },
+      },
+    },
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: true,
+    },
+  },
+  {
+    name: "shipcast_get_videos",
+    title: "Get Videos",
+    description:
+      "The state of one film (video_id), or all of the user's films with what is left of the month. A finished film has video_url and download_url, its quality verdict, and the judge's scores. Anyone with the link can open it.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        video_id: {
+          type: "string",
+          description: "Optional id returned by shipcast_generate_video.",
+        },
+      },
+    },
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
+  {
     name: "shipcast_render_widget",
     title: "Render Shipcast Widget",
     description:
@@ -1608,6 +1681,28 @@ export async function callTool(name, args = {}) {
           offset: optionalNumber(args, "offset", 0),
         },
       });
+    case "shipcast_list_video_subjects":
+      return requestJson("/api/videos/subjects", {
+        query: { product_id: args.product_id },
+      });
+    case "shipcast_generate_video":
+      if (Boolean(args.publication_id) === Boolean(args.product_id)) {
+        throw new Error("Give either publication_id or product_id.");
+      }
+      return requestJson("/api/videos", {
+        method: "POST",
+        body: {
+          publication_id: args.publication_id || undefined,
+          product_id: args.product_id || undefined,
+          wishes: args.wishes || undefined,
+        },
+      });
+    case "shipcast_get_videos":
+      return requestJson(
+        args.video_id
+          ? `/api/videos/${encodeURIComponent(args.video_id)}`
+          : "/api/videos"
+      );
     case "shipcast_render_widget":
       return renderWidgetToolResult(args);
     default:
@@ -1655,7 +1750,7 @@ async function handleRequest(message) {
         version: SERVER_VERSION,
       },
       instructions:
-        "Use Shipcast tools to inspect connected X accounts, start X account connect flows, post directly to X through a connected product account, preview product updates, and run Shipcast's normal manual publish flow. Before posting, confirm which product_id and X account should be used. When the user would benefit from a visual result, first call the relevant Shipcast data/action tool, then call shipcast_render_widget with the model-checked result.",
+        "Use Shipcast tools to inspect connected X accounts, start X account connect flows, post directly to X through a connected product account, preview product updates, run Shipcast's normal manual publish flow, and make short launch or feature films from published releases. Before posting, confirm which product_id and X account should be used. When the user would benefit from a visual result, first call the relevant Shipcast data/action tool, then call shipcast_render_widget with the model-checked result.",
     });
     return;
   }

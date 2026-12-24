@@ -98,6 +98,9 @@ try {
     "shipcast_preview_product_update",
     "shipcast_publish_product_update",
     "shipcast_list_publications",
+    "shipcast_list_video_subjects",
+    "shipcast_generate_video",
+    "shipcast_get_videos",
     "shipcast_render_widget",
   ]) {
     assert.ok(toolNames.includes(expected), `missing tool ${expected}`);

@@ -1,6 +1,6 @@
 ---
 name: shipcast
-description: Use when the user wants to operate Shipcast from a local agent, post to X through a connected Shipcast product account, connect or disconnect X accounts, preview/publish Shipcast updates, or inspect Shipcast publication history.
+description: Use when the user wants to operate Shipcast from a local agent, post to X through a connected Shipcast product account, connect or disconnect X accounts, preview/publish Shipcast updates, inspect Shipcast publication history, or make a launch or feature video from a published release.
 ---
 
 # Shipcast
@@ -25,6 +25,14 @@ Do not ask for Shipcast API keys, X access tokens, or refresh tokens. Shipcast s
 4. For product changelog posts, use `shipcast_preview_product_update` first unless the user explicitly asks to publish immediately, then call `shipcast_publish_product_update`.
 5. To connect or reconnect X, call `shipcast_start_x_connect` and show the returned `auth_url` for the user to open.
 6. To disconnect X, call `shipcast_disconnect_x_account` only after the user clearly asks for disconnection.
+
+## Videos
+
+1. Call `shipcast_list_video_subjects` and suggest the releases with the highest `worth`: a film needs something a viewer can see. For a film about the whole product, use its `product_id` instead.
+2. Agree on the subject, and ask once for brand colours or what to stress (`wishes`). Each film uses one of the month's videos.
+3. Call `shipcast_generate_video`. It returns at once and takes 15 to 40 minutes. Say so, and do not poll in a loop.
+4. When the user asks, or after about 20 minutes, call `shipcast_get_videos`. Give the `video_url` and `download_url`, and say what `verdict` says: only `pass` met the quality bar; tell the user to watch any other film before posting it.
+5. Nothing is posted to X. `shipcast_post_x` posts text only, so the user attaches the downloaded file in X themselves.
 
 ## X MCP compatibility
 
