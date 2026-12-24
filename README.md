@@ -14,13 +14,13 @@ Install:
 codex plugin marketplace add https://github.com/chekusu/shipcast-agent-plugins.git --ref main --sparse .agents/plugins --sparse plugins/shipcast
 codex plugin add shipcast@shipcast
 codex mcp get shipcast
-node "$HOME/.codex/plugins/cache/shipcast/shipcast/0.1.1/mcp/server.mjs" auth
+node "$HOME/.codex/plugins/cache/shipcast/shipcast/0.2.0/mcp/server.mjs" auth
 ```
 
 Headless login:
 
 ```bash
-node "$HOME/.codex/plugins/cache/shipcast/shipcast/0.1.1/mcp/server.mjs" auth --headless
+node "$HOME/.codex/plugins/cache/shipcast/shipcast/0.2.0/mcp/server.mjs" auth --headless
 ```
 
 Update:
@@ -28,10 +28,17 @@ Update:
 ```bash
 codex plugin marketplace upgrade shipcast
 codex plugin add shipcast@shipcast
-node "$HOME/.codex/plugins/cache/shipcast/shipcast/0.1.1/mcp/server.mjs" status
+node "$HOME/.codex/plugins/cache/shipcast/shipcast/0.2.0/mcp/server.mjs" status
 ```
 
 Restart the Codex session after install or update.
+
+### Videos
+
+`shipcast_list_video_subjects`, `shipcast_generate_video` and `shipcast_get_videos`
+make a short film with music from a published release, or a launch film for a
+whole product, and return its link. Same films and monthly limit as the Shipcast
+web panel; a Pro plan is needed.
 
 ### In-Conversation UI
 
