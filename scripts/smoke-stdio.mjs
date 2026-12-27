@@ -100,6 +100,7 @@ try {
     "shipcast_list_publications",
     "shipcast_list_video_subjects",
     "shipcast_generate_video",
+    "shipcast_change_video",
     "shipcast_get_videos",
     "shipcast_render_widget",
   ]) {

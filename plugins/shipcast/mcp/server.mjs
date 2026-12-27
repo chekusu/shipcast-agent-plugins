@@ -1488,6 +1488,34 @@ export const tools = [
     },
   },
   {
+    name: "shipcast_change_video",
+    title: "Change Video",
+    description:
+      "Change one thing in a finished film (can_change is true) and keep the rest. Makes a new film and leaves the first one; uses one of the month's changes, not one of its films. Returns at once; check it later with shipcast_get_videos.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        video_id: {
+          type: "string",
+          description: "The finished film to change.",
+        },
+        change: {
+          type: "string",
+          description: "What to change, in the user's words.",
+          minLength: 3,
+          maxLength: 500,
+        },
+      },
+      required: ["video_id", "change"],
+    },
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: true,
+    },
+  },
+  {
     name: "shipcast_get_videos",
     title: "Get Videos",
     description:
@@ -1696,6 +1724,11 @@ export async function callTool(name, args = {}) {
           product_id: args.product_id || undefined,
           wishes: args.wishes || undefined,
         },
+      });
+    case "shipcast_change_video":
+      return requestJson(`/api/videos/${encodeURIComponent(args.video_id)}/changes`, {
+        method: "POST",
+        body: { change: args.change },
       });
     case "shipcast_get_videos":
       return requestJson(

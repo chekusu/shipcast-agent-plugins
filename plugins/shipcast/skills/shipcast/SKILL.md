@@ -32,7 +32,8 @@ Do not ask for Shipcast API keys, X access tokens, or refresh tokens. Shipcast s
 2. Agree on the subject, and ask once for brand colours or what to stress (`wishes`). Each film uses one of the month's videos.
 3. Call `shipcast_generate_video`. It returns at once and takes 15 to 40 minutes. Say so, and do not poll in a loop.
 4. When the user asks, or after about 20 minutes, call `shipcast_get_videos`. Give the `video_url` and `download_url`, and say what `verdict` says: only `pass` met the quality bar; tell the user to watch any other film before posting it.
-5. Nothing is posted to X. `shipcast_post_x` posts text only, so the user attaches the downloaded file in X themselves.
+5. To change one thing in a finished film, call `shipcast_change_video` with what the user wants changed. The rest stays, the first film is kept, and it does not use one of the month's videos.
+6. Nothing is posted to X. `shipcast_post_x` posts text only, so the user attaches the downloaded file in X themselves.
 
 ## X MCP compatibility
 

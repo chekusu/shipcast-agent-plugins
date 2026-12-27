@@ -35,7 +35,7 @@ Restart the Codex session after install or update.
 
 ### Videos
 
-`shipcast_list_video_subjects`, `shipcast_generate_video` and `shipcast_get_videos`
+`shipcast_list_video_subjects`, `shipcast_generate_video`, `shipcast_change_video` and `shipcast_get_videos`
 make a short film with music from a published release, or a launch film for a
 whole product, and return its link. Same films and monthly limit as the Shipcast
 web panel; a Pro plan is needed.
